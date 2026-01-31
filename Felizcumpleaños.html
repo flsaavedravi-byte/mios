@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Feliz Cumpleaños Luciana 🎀</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(180deg, #ffe4ef, #fff);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff5fa2;
+            font-size: 3em;
+            margin-top: 40px;
+        }
+
+        h2 {
+            color: #ff85c2;
+            font-weight: normal;
+        }
+
+        .card {
+            background: white;
+            width: 80%;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.25);
+        }
+
+        .message {
+            font-size: 1.2em;
+            color: #555;
+        }
+
+        .kitty {
+            font-size: 5em;
+            margin: 20px 0;
+        }
+
+        /* Globos */
+        .balloon {
+            position: fixed;
+            bottom: -150px;
+            width: 80px;
+            height: 100px;
+            border-radius: 50%;
+            animation: float 8s infinite ease-in;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            width: 2px;
+            height: 30px;
+            background: #aaa;
+        }
+
+        .pink { background: #ffb6d9; left: 10%; animation-delay: 0s; }
+        .purple { background: #d6c1ff; left: 30%; animation-delay: 2s; }
+        .yellow { background: #fff1a8; left: 50%; animation-delay: 4s; }
+        .blue { background: #c1e8ff; left: 70%; animation-delay: 1s; }
+        .green { background: #c1ffd7; left: 90%; animation-delay: 3s; }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-120vh); }
+        }
+
+        /* Botón sorpresa */
+        .surprise-btn {
+            background: #ff85c2;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .surprise-message {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.3em;
+            color: #ff5fa2;
+        }
+
+        footer {
+            margin: 40px 0;
+            color: #ff85c2;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Globos -->
+    <div class="balloon pink"></div>
+    <div class="balloon purple"></div>
+    <div class="balloon yellow"></div>
+    <div class="balloon blue"></div>
+    <div class="balloon green"></div>
+
+    <h1>🎉 ¡Feliz Cumpleaños, Luciana! 🎉</h1>
+    <h2>Un día tan especial como tú 💖</h2>
+
+    <div class="card">
+        <div class="kitty">🎀🎂🎀</div>
+        <p class="message">
+            Hoy celebramos a una persona increíble 💕<br><br>
+            Que este nuevo año de vida esté lleno de sonrisas, amor,
+            sueños cumplidos y momentos hermosos 🌸✨<br><br>
+            Nunca dejes de brillar, Luciana ⭐
+        </p>
+
+        <!-- Botón sorpresa -->
+        <button class="surprise-btn" onclick="playSurprise()">
+            🎁 Presiona para tu sorpresa 🎶
+        </button>
+
+        <div class="surprise-message" id="surpriseMessage">
+            🎂 ¡Feliz cumpleaños, Luciana! 🎉💖
+        </div>
+    </div>
+
+    <footer>
+        CON MUCHO CARIÑO,<br>
+        <strong>TU SERVIDOR</strong> 💗
+    </footer>
+
+    <!-- Audio -->
+    <audio id="birthdaySong">
+        <source src="happy.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <script>
+        function playSurprise() {
+            const audio = document.getElementById("birthdaySong");
+            const message = document.getElementById("surpriseMessage");
+            audio.play();
+            message.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
+
